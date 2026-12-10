@@ -1,0 +1,32 @@
+# Dependabot configuration for bbock_portfolio_site
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# This repo has a single npm project at the root (package.json +
+# package-lock.json), so npm is the only ecosystem to watch. There are no
+# GitHub Actions workflows, Dockerfiles, or other manifests yet — add a
+# `github-actions`/`docker` entry here if those are introduced later.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Raised from the default of 5: the pinned stack (React 18, Vite 5,
+    # ESLint 8, Tailwind 3, ...) has many pending majors, which are
+    # intentionally left ungrouped below so each gets its own PR.
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      # Bundle all non-breaking npm updates into a single weekly PR.
+      # Major bumps fall outside this group and arrive individually,
+      # since several of them need manual code/config migration
+      # (e.g. ESLint 8 -> 9 flat config, Tailwind 3 -> 4).
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
